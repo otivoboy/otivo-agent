@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-obsidian: #090B10;
+  --color-surface: #121620;
+  --color-surface-elevated: #181D2B;
+  --color-border-subtle: #1F2937;
+  --color-cyan-accent: #00F0FF;
+  --color-violet-accent: #7C3AED;
+  --color-emerald-status: #10B981;
+  --color-amber-status: #F59E0B;
+  --color-crimson-status: #EF4444;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #090B10;
+    color: #E5E9F0;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+@keyframes otivo-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.25);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes otivo-slide-in {
+  0% {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes otivo-scan-flash {
+  0% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.otivo-ripple {
+  animation: otivo-ripple 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.otivo-slide-in {
+  animation: otivo-slide-in 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.otivo-scan-flash {
+  animation: otivo-scan-flash 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .otivo-ripple,
+  .otivo-slide-in,
+  .otivo-scan-flash {
+    animation-duration: 0.01ms !important;
+  }
+}

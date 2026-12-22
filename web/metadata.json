@@ -1,0 +1,6 @@
+{
+  "name": "OTIVO Agent",
+  "description": "Autonomous Android AI phone assistant command center with live virtual mouse cursor overlay, Gemini Observe-Plan-Act loop, and complete Kotlin Jetpack Compose project source.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

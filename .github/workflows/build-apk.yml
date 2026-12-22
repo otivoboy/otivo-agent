@@ -1,0 +1,52 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install web dependencies & build
+        working-directory: web
+        env:
+          CI: 'false'
+        run: |
+          bun install
+          bun run build
+
+      - name: Copy built web app into Android assets
+        run: |
+          set -e
+          OUT=""
+          for CANDIDATE in "web/dist" web/dist/*/browser web/out web/dist web/build web/.output/public web/public; do
+            if [ -f "$CANDIDATE/index.html" ]; then
+              OUT="$CANDIDATE"
+              break
+            fi
+          done
+          if [ -z "$OUT" ]; then
+            echo "ERROR: Could not find a built index.html inside web/. Checked web/dist and standard framework output folders."
+            ls -la web/
+            exit 1
+          fi
+          echo "Using built web output from: $OUT"
+          rm -rf app/src/main/assets/www
+          mkdir -p app/src/main/assets/www
+          cp -r "$OUT"/. app/src/main/assets/www/
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - run: gradle assembleDebug
+      - name: Upload APK directly
+        uses: actions/upload-artifact@v7
+        with:
+          path: app/build/outputs/apk/debug/app-debug.apk
+          archive: false
+          if-no-files-found: error
